@@ -80,3 +80,9 @@ DB, 회원가입, 관리자 화면이 없는 카페 홈페이지입니다. PHP 8
 
 - PHPMailer 7.1.1 (LGPL 2.1, `private/phpmailer/LICENSE`)
 - 사진: Unsplash. 글꼴: Pretendard, Hahmlet
+
+## 라이선스
+
+MIT 라이선스입니다(`LICENSE`). 상업용으로도 쓰고 고치고 나눠 줄 수 있습니다. 소스를 다시 나눠 줄 때는 `LICENSE` 파일을 함께 넣으세요.
+
+PHPMailer, three.js, 글꼴, 무료 사진처럼 "사용한 것"에 적힌 다른 사람의 것은 각자의 라이선스를 따릅니다.
