@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>모퉁이커피</title>
+<meta name="description" content="매일 아침 볶은 원두로 한 잔씩 내리는 골목 카페, 모퉁이커피입니다.">
+<meta name="theme-color" content="#fbf6ea">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+// 3D를 그릴 수 있고 데이터 절약을 켜지 않은 기기에서만 3D를 쓴다. 나머지는 사진을 보여준다.
+try { if (document.createElement('canvas').getContext('webgl2') && !(navigator.connection && navigator.connection.saveData)) document.documentElement.classList.add('d3'); } catch (e) {}
+</script>
+</head>
+<body>
+<!-- 소식 가운데 상태가 "맨 위"인 글의 제목이 여기 나옵니다. -->
+<a class="notice" id="notice" href="#news" hidden></a>
+<header><div class="w">
+  <a class="logo" href="#top">모퉁이커피</a>
+  <nav aria-label="주요 메뉴"><a href="#menu">메뉴</a><a href="#news">소식</a><a href="#way">오시는 길</a><a href="#contact">문의</a></nav>
+</div></header>
+
+<main id="top">
+
+<!-- 첫 화면: data-sign 은 3D 가게 간판에 쓰는 이름입니다. -->
+<div class="hero">
+  <canvas id="alley" data-sign="모퉁이커피" role="img" aria-label="해 질 무렵 골목 모퉁이에 불이 켜진 카페"></canvas>
+  <div class="copy"><h1>골목 끝에<br>불 켜진 집</h1><p>매일 아침 볶은 원두로 한 잔씩 내립니다. 혼자 오셔도 오래 앉아 계셔도 좋습니다.</p><a class="b" href="#menu">메뉴 보기</a></div>
+  <img src="cafe.jpg" alt="초록색 조명이 켜진 카페 안" loading="lazy">
+  <button id="light" type="button" hidden>불 끄기</button>
+</div>
+
+<!-- 영업 정보 -->
+<div class="facts"><dl class="w">
+  <div><dt>문 여는 시간</dt><dd>오전 8시부터 밤 10시</dd></div>
+  <div><dt>쉬는 날</dt><dd>매주 화요일</dd></div>
+  <div><dt>단체 주문</dt><dd>하루 전까지</dd></div>
+</dl></div>
+
+<!-- 메뉴와 가격: private/menu-news.xlsx 가 있으면 그 내용으로 바뀝니다. 없을 때만 여기 적힌 것이 나옵니다. -->
+<section class="s w" id="menu"><h2>메뉴</h2>
+<div class="menu"><div>
+    <h3>커피</h3><ul>
+      <li><div><b>모퉁이 블렌드</b><small>고소하고 묵직한 기본 커피</small></div><span>4,500</span></li>
+      <li><div><b>카페라떼</b><small>따뜻한 우유와 진한 에스프레소</small></div><span>5,000</span></li>
+      <li><div><b>오늘의 드립</b><small>매주 바뀌는 원두</small></div><span>6,000</span></li></ul></div><div>
+    <h3>디저트</h3><ul>
+      <li><div><b>버터 스콘</b><small>아침에 구워 다 팔리면 끝</small></div><span>3,800</span></li>
+      <li><div><b>당근 케이크</b><small>크림치즈를 얹은 한 조각</small></div><span>6,500</span></li>
+      <li><div><b>통밀 토스트</b><small>직접 만든 딸기잼과 함께</small></div><span>5,500</span></li></ul></div></div>
+</section>
+
+<!-- 소식: private/menu-news.xlsx 가 있으면 그 내용으로 바뀝니다. 없을 때만 여기 적힌 것이 나옵니다. details 한 덩어리가 글 하나입니다. -->
+<section class="s news" id="news"><div class="w two"><h2>가게 소식</h2><div>
+  <details><summary>1월 1일은 쉽니다<span>12월 21일</span></summary><p>새해 첫날은 하루 쉬고 1월 2일 아침 8시에 문을 엽니다. 새해에도 자주 들러주세요.</p></details>
+  <details><summary>겨울 한정 생강라떼가 나왔어요<span>12월 15일</span></summary><p>직접 담근 생강청으로 만들었습니다. 2월까지 판매합니다.</p></details>
+  <details><summary>단체 주문은 이렇게 해주세요<span>12월 3일</span></summary><p>10잔이 넘으면 하루 전까지 전화나 아래 문의로 알려주세요.</p></details>
+</div></div></section>
+
+<!-- 오시는 길: 안내 글은 여기서, 3D 지도의 길과 건물은 src/map.src.js 에서 고칩니다. -->
+<section class="s w" id="way">
+  <h2>오시는 길</h2>
+  <div class="way">
+    <div>
+      <ul class="spot"><li><b>주소</b><span>예시시 예시구 모퉁이길 12</span></li><li><b>주차</b><span>가게 옆 2대</span></li><li><b>전화</b><a href="tel:0000000000">000-000-0000</a></li></ul>
+      <div class="from" role="group" aria-label="출발하는 곳" hidden><button type="button" data-go="bus" aria-pressed="true">버스</button><button type="button" data-go="metro" aria-pressed="false">지하철</button><button type="button" data-go="car" aria-pressed="false">자동차</button></div>
+      <div class="steps" data-way="bus"><h3>버스 정류장에서 걸어서 3분</h3><ol><li>내린 자리에서 큰길을 따라 내려오세요.</li><li>모퉁이길이 나오면 왼쪽으로 도세요.</li><li>빨간 지붕에 초록색 건물입니다.</li></ol></div>
+      <div class="steps" data-way="metro"><h3>지하철 2번 출구에서 걸어서 5분</h3><ol><li>출구를 나와 공원 쪽으로 걸으세요.</li><li>공원 앞 횡단보도를 건너 모퉁이길로 들어오세요.</li><li>왼쪽에 빨간 지붕이 보입니다.</li></ol></div>
+      <div class="steps" data-way="car"><h3>자동차로 오실 때</h3><ol><li>큰길에서 모퉁이길로 우회전하세요.</li><li>가게 바로 왼쪽에 주차 자리가 있습니다.</li><li>두 자리가 다 차면 전화 주세요.</li></ol></div>
+    </div>
+    <div class="map" id="map" data-sign="모퉁이커피" data-cafe="모퉁이커피" data-park="공원" data-bus="버스 정류장" data-metro="지하철 2번 출구" data-parking="주차" data-lane="모퉁이길" data-road="큰길">
+      <canvas role="img" aria-label="버스 정류장, 지하철역, 공원과 카페 위치를 보여주는 3D 동네 지도"></canvas>
+      <svg viewBox="0 0 560 360" role="img" aria-label="약도 예시"><path fill="#e6dcc2" d="M0 0h560v360H0z"/><path stroke="#fbf6ea" stroke-width="44" fill="none" d="M-10 250h580M180-10v380"/><path stroke="#fbf6ea" stroke-width="20" fill="none" d="M180 110h390M390 110v140"/><path fill="#b9cfae" d="M222 20h150v62H222zM20 20h112v180H20z"/><path fill="#cdbf9c" d="M222 142h140v66H222zM418 142h110v66H418zM222 294h320v50H222z"/><path fill="#1c5a43" d="M222 142h64v66h-64z"/><circle cx="254" cy="172" r="13" fill="#ffd98a"/><g font-size="17" font-weight="700" fill="#22302a"><text x="222" y="256">모퉁이길</text><text x="298" y="181">모퉁이커피</text><text x="48" y="116">공원</text></g></svg>
+    </div>
+  </div>
+</section>
+
+<!-- 문의: 보내는 일은 contact.php 가 합니다. -->
+<section class="s contact" id="contact"><div class="w two">
+  <div><h2>문의하기</h2><p class="lead">단체 주문이나 궁금한 점을 남겨주세요. 급한 일은 전화가 빠릅니다.</p><a class="tel" href="tel:0000000000">000-000-0000</a></div>
+  <div>
+    <form id="form" method="post" action="contact.php">
+      <label class="wide">이름<input name="name" maxlength="40" autocomplete="name" required></label>
+      <label>전화번호<input type="tel" name="phone" maxlength="20" autocomplete="tel" inputmode="tel" required></label>
+      <label>메일 주소 (메일로 답을 받을 때만)<input type="email" name="email" maxlength="100" autocomplete="email" inputmode="email"></label>
+      <label class="wide">무엇이 궁금하세요?<select name="kind"><option>단체 주문</option><option>영업 시간</option><option>그 밖의 문의</option></select></label>
+      <label class="wide">내용<textarea name="message" maxlength="3000" required></textarea></label>
+      <div class="trap" aria-hidden="true"><label>비워 두세요<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="token">
+      <!-- 받는 항목, 이유, 보관 기간은 동의를 받을 때 꼭 알려야 하는 내용입니다. 기간은 실제에 맞게 고치세요. -->
+      <label class="agree wide"><input type="checkbox" name="agree" value="1" required><span>답변을 위해 이름, 전화번호, 메일 주소(적은 경우), 문의 내용을 받고 답변 뒤 3개월 안에 지우는 데 동의합니다.</span></label>
+      <p class="say bad wide" id="say" role="alert" hidden></p>
+      <button class="b wide" type="submit">문의 보내기</button>
+    </form>
+    <div class="done" id="done" tabindex="-1" hidden><h3>문의가 접수됐습니다.<br>문의 번호는 <span id="number"></span>번입니다.</h3><p>적어주신 전화번호나 메일로 답을 드립니다. 답이 없으면 이 번호를 전화로 알려주세요.</p><button class="b" id="again" type="button">다른 문의 쓰기</button></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="w">모퉁이커피. 홈페이지 예시를 위한 가상의 가게입니다.</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
